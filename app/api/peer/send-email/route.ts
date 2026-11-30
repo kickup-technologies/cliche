@@ -53,10 +53,11 @@ export async function POST(req: NextRequest) {
   if (!user || !pass) return NextResponse.json({ error: "SMTP no configurado" }, { status: 503 })
 
   try {
+    const port = Number(process.env.SMTP_PORT || 465)
     const transport = nodemailer.createTransport({
-      host: process.env.SMTP_HOST || "smtp.gmail.com",
-      port: Number(process.env.SMTP_PORT || 587),
-      secure: process.env.SMTP_SECURE === "true",
+      host: process.env.SMTP_HOST || "smtp.hostinger.com",
+      port,
+      secure: process.env.SMTP_SECURE ? process.env.SMTP_SECURE === "true" : port === 465,
       auth: { user, pass },
     })
     // Misma cuenta que Cliché, pero el cliente ve la marca de Bienestar.

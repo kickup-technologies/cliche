@@ -2,12 +2,12 @@
  * lib/mailer.ts — SMTP email sender (nodemailer)
  *
  * Env vars needed in Vercel / .env.local:
- *   SMTP_HOST     smtp.gmail.com
- *   SMTP_PORT     587  (TLS) or 465 (SSL)
- *   SMTP_SECURE   false  (true only for port 465)
- *   SMTP_USER     Clichepromocionales@gmail.com
- *   SMTP_PASS     app-password de 16 caracteres
- *   SMTP_FROM     Cliché Aromas <Clichepromocionales@gmail.com>
+ *   SMTP_HOST     smtp.hostinger.com   (por defecto)
+ *   SMTP_PORT     465 (SSL, por defecto) o 587 (STARTTLS)
+ *   SMTP_SECURE   opcional; si no se define, es true solo con el puerto 465
+ *   SMTP_USER     monica@clichecolombia.com
+ *   SMTP_PASS     clave del buzón (SOLO en Vercel, nunca en el código)
+ *   SMTP_FROM     Cliché Aromas <monica@clichecolombia.com>
  *
  * While env vars are missing the functions log a warning and return — no crash.
  *
@@ -80,13 +80,15 @@ function thumbCell(src: string | undefined, alt: string): string {
 }
 
 function createTransport() {
-  const { SMTP_HOST, SMTP_USER, SMTP_PASS } = process.env
-  if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) return null
+  const { SMTP_USER, SMTP_PASS } = process.env
+  if (!SMTP_USER || !SMTP_PASS) return null
+  const port = Number(process.env.SMTP_PORT ?? 465)
 
   return nodemailer.createTransport({
-    host: SMTP_HOST,
-    port: Number(process.env.SMTP_PORT ?? 587),
-    secure: process.env.SMTP_SECURE === "true",
+    host: process.env.SMTP_HOST || "smtp.hostinger.com",
+    port,
+    // 465 = SSL directo; 587 = STARTTLS. SMTP_SECURE solo manda si se define.
+    secure: process.env.SMTP_SECURE ? process.env.SMTP_SECURE === "true" : port === 465,
     auth: { user: SMTP_USER, pass: SMTP_PASS },
   })
 }
