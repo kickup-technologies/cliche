@@ -14,7 +14,7 @@ import { SplitText } from "@/components/editorial/split-text"
 const QA = [
   {
     q: "¿Venden por unidad o en kits para mi marca?",
-    a: "Ambos. Cada aroma se ofrece por unidad ($78.000) o en kits del mismo aroma: x3 ($145.000), x4 ($190.000) y x6 ($280.000), con mejor precio por frasco — ideal para abastecer tu negocio.",
+    a: "Ambos. Cada aroma se ofrece por unidad ($98.000) o en kits del mismo aroma: x3 ($165.000), x4 ($210.000) y x6 ($300.000), con envío incluido, con mejor precio por frasco — ideal para abastecer tu negocio.",
   },
   {
     q: "¿Mancha las prendas o la mercancía?",
@@ -30,7 +30,7 @@ const QA = [
   },
   {
     q: "¿Hacen envíos a todo el país?",
-    a: "Despachamos a toda Colombia con transportadoras aliadas: flete de $20.500 (llega en 7 a 9 días hábiles) y gratis en pedidos desde $300.000.",
+    a: "Despachamos a toda Colombia con transportadoras aliadas; llega en 7 a 9 días hábiles y el envío es gratis: ya va en el precio.",
   },
   {
     q: "¿Cómo puedo pagar?",

@@ -5,7 +5,7 @@ import { createPortal } from "react-dom"
 import { Banknote, CreditCard, Package, RotateCcw, ShieldCheck, Sparkles, Truck, X, Zap } from "lucide-react"
 import { useCAPI, getFbSignals } from "@/lib/use-capi"
 import { useSiteSettings } from "@/lib/use-site-settings"
-import { PRICE_TIERS, SHIPPING_COST, makeVariantId, parseFreeShippingThreshold, tierSavings } from "@/lib/pricing"
+import { PRICE_TIERS, makeVariantId, tierSavings } from "@/lib/pricing"
 import { ENTREGA_EN_LINEA } from "@/lib/entrega"
 import { CONTRAENTREGA_ACTIVA } from "@/lib/contraentrega"
 import { Autorizacion, CamposEntrega, OpcionEnvio, ZonaPago, useEntrega } from "@/components/campos-entrega"
@@ -50,10 +50,7 @@ export function PedidoRapido({ abierto, onClose, product, tierId, onTierChange, 
   const tier = PRICE_TIERS.find((t) => t.id === tierId) ?? PRICE_TIERS[0]
   const precio = tier.id === "unit" ? product.price : tier.price
   const subtotal = coleccion ? totalColecciones(coleccion.cantidad, coleccion.bf) : precio * qty
-  const umbral = parseFreeShippingThreshold(siteSettings.free_shipping_threshold)
-  const gratis = subtotal >= umbral
-  const envio = gratis ? 0 : SHIPPING_COST
-  const total = subtotal + envio
+  const total = subtotal // el envío ya va en el precio (lib/pricing)
   const foto = coleccion ? COLECCION_FOTO : (Array.isArray(product.image_urls) ? product.image_urls.find(Boolean) : null) || product.image_url || ""
   const nombre = coleccion ? COLECCION_NOMBRE : tier.units > 1 ? `${product.name} — Kit x${tier.units}` : product.name
   const idsPedido = coleccion ? coleccion.aromas.map((a) => a.id) : [product.id]
@@ -207,12 +204,12 @@ export function PedidoRapido({ abierto, onClose, product, tierId, onTierChange, 
 
             <div className="cod-resumen" aria-live="polite">
               <div><span>Subtotal</span><strong>{fmt(subtotal)}</strong></div>
-              <div><span>Envío</span><strong>{gratis ? "Gratis" : fmt(envio)}</strong></div>
+              <div><span>Envío</span><strong>Gratis</strong></div>
               <div className="cod-total"><span>Total</span><strong>{fmt(total)}</strong></div>
             </div>
 
             <CamposEntrega e={entrega} />
-            <OpcionEnvio gratis={gratis} costo={envio} />
+            <OpcionEnvio />
             <ul className="cod-razones">
               <li><Zap size={20} aria-hidden="true" /><span>Llega en {ENTREGA_EN_LINEA.replace(" a ", "-")}</span></li>
               <li><RotateCcw size={20} aria-hidden="true" /><span>Garantía de 30 días</span></li>

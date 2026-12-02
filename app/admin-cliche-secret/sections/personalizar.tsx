@@ -49,8 +49,7 @@ const GROUPS: Group[] = [
     icon: Megaphone,
     desc: "La franja superior de la tienda",
     fields: [
-      { key: "announcement_text", label: "Texto del anuncio", placeholder: "Envío gratis a partir de $300.000" },
-      { key: "free_shipping_threshold", label: "Mínimo envío gratis (COP)", placeholder: "300000", type: "number" },
+      { key: "announcement_text", label: "Texto del anuncio", placeholder: "Envío gratis a toda Colombia" },
     ],
   },
   {
@@ -151,7 +150,6 @@ export function PersonalizarSection({ settings, onSettingsUpdate }: Personalizar
     cta_subtitle: local.cta_subtitle || "",
     newsletter_subtitle: local.newsletter_subtitle || "",
     announcement_text: local.announcement_text || "",
-    free_shipping_threshold: Number(local.free_shipping_threshold || 300000),
     discount_code: local.discount_code || "",
     discount_percentage: Number(local.discount_percentage || 10),
     whatsapp_number: WHATSAPP_CLICHE,

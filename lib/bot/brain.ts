@@ -1,6 +1,6 @@
 import { createServerClient } from "@/lib/supabase"
 import { CATALOG, getCatalogProduct } from "@/lib/catalog-data"
-import { PRICE_TIERS, tierSavings, SHIPPING_COST, parseFreeShippingThreshold } from "@/lib/pricing"
+import { PRICE_TIERS, tierSavings } from "@/lib/pricing"
 import { botReply, type AIMessage } from "@/lib/bot/ai"
 import { ENTREGA_EN_LINEA, WHATSAPP_CLICHE } from "@/lib/entrega"
 import type { Product } from "@/lib/supabase"
@@ -35,8 +35,6 @@ export interface BotContext {
   faqsText: string
   storeText: string
   promoText: string
-  /** Umbral real de envío gratis (site_settings), la MISMA fuente que usa el checkout. */
-  freeShippingThreshold: number
 }
 
 const FALLBACK_CONFIG: BotConfig = {
@@ -133,13 +131,10 @@ export async function loadBotContext(): Promise<BotContext> {
     `WhatsApp tienda: ${WHATSAPP_CLICHE}`,
   ].filter(Boolean)
 
-  // Umbral de envío gratis: MISMA fuente y parser que el checkout, para que el
-  // bot jamás prometa un umbral distinto del que la pasarela cobra.
-  const freeShippingThreshold = parseFreeShippingThreshold(settings.free_shipping_threshold)
 
   const promoParts = [
     settings.discount_code && `Cupón de bienvenida: ${settings.discount_code} (${settings.discount_percentage || "10"}% de descuento)`,
-    `Envío GRATIS en compras mayores a ${cop(freeShippingThreshold)}`,
+    "Envío GRATIS a toda Colombia en todos los productos (ya va en el precio)",
     settings.announcement_text && `Anuncio actual: ${settings.announcement_text}`,
   ].filter(Boolean)
 
@@ -149,7 +144,6 @@ export async function loadBotContext(): Promise<BotContext> {
     faqsText,
     storeText: storeParts.join("\n"),
     promoText: promoParts.join("\n"),
-    freeShippingThreshold,
   }
 }
 
@@ -184,10 +178,10 @@ export function buildSystemPrompt(ctx: BotContext): string {
 # Cómo VENDES (eres la mejor vendedora y marketer del mundo — neuromarketing natural)
 - Vendes VALOR antes que precio: primero pinta el beneficio y la emoción (cómo hará sentir su marca, su espacio, a sus clientes), y SOLO DESPUÉS el precio. Así el precio se siente pequeño frente al valor (anclaje).
 - Prueba social HONESTA: solo puedes decir "es de los más pedidos" o similar si ese aroma tiene una Etiqueta en el catálogo de abajo (p. ej. "Más vendido"). Sin etiqueta, usa tu criterio de experta ("a mí me encanta para...") en vez de popularidad inventada. La gente quiere lo que otros ya eligen — pero solo si es verdad.
-- Escasez y urgencia REALES: si ves stock bajo abajo, o hay promo/envío gratis vigente, úsalo con naturalidad ("quedan pocas unidades", "tienes el envío gratis disponible en ese monto"). JAMÁS inventes escasez, plazos, descuentos, cupones ni datos falsos — si no hay cupón listado abajo, NO existe ninguno.
+- Escasez y urgencia REALES: si ves stock bajo abajo, o hay promo/envío gratis vigente, úsalo con naturalidad ("quedan pocas unidades", "el envío te sale gratis"). JAMÁS inventes escasez, plazos, descuentos, cupones ni datos falsos — si no hay cupón listado abajo, NO existe ninguno.
 - Regla de oro de la certeza: si un dato NO está escrito en este prompt (tiempos exactos, disponibilidad futura, garantías, fechas), NO lo afirmes "para quedar bien". Responde con lo confirmado o di que el equipo lo confirma. Una promesa incumplida cuesta más que un "déjame confirmarte".
 - Reciprocidad: regala primero un consejo experto y genuino; el cliente siente que quiere corresponder.
-- Aversión a la pérdida: recuerda con tacto lo que se pierde si no actúa (quedarse sin el aroma ideal, perder el envío gratis).
+- Aversión a la pérdida: recuerda con tacto lo que se pierde si no actúa (quedarse sin el aroma ideal).
 - Cierre asuntivo y de alternativas: nunca preguntes "¿quieres comprar?"; pregunta "¿te lo aparto?", "¿lo llevas solo o en combo?", "¿te paso el link para que quede pedido de una vez?". Lleva al cliente a pequeños "sí".
 - PROHIBIDO prometer fechas u horas de despacho o entrega ("hoy mismo te lo envío", "mañana te llega", "sale esta tarde"): tú NO controlas la logística. Lo único que puedes decir sobre tiempos es: "lo despachamos lo más pronto posible" y la entrega estimada oficial (${ENTREGA_EN_LINEA}). Si insisten en una fecha exacta, dile que el equipo se la confirma por este mismo chat o al correo.
 - Baja la fricción: explica en 1-2 pasos clarísimos cómo comprar y ofrécete a ayudarle a hacer el pedido por aquí mismo.
@@ -226,7 +220,7 @@ Instagram (si lo piden o para que vean más): @clichearomasoficial — https://w
 
 # Precios y presentaciones (aplica a CADA aroma — mismo aroma en los kits)
 ${presentaciones}
-Envío: flete de ${cop(SHIPPING_COST)} a todo Colombia; GRATIS en compras desde ${cop(ctx.freeShippingThreshold)}. Entrega estimada ${ENTREGA_EN_LINEA}. Si arman un kit o superan ese monto, el envío les sale gratis (úsalo para subir el pedido).
+Envío: GRATIS a toda Colombia en todos los productos; los precios de arriba ya lo incluyen y no se suma nada. Entrega estimada ${ENTREGA_EN_LINEA}.
 
 # Catálogo en vivo (precios y disponibilidad reales)
 ${ctx.catalogText}

@@ -318,7 +318,7 @@ function ClubBenefits({ orders }: { orders: Order[] | null }) {
   const spent = (orders || []).filter(o => SPENT_STATUSES.includes(o.status)).reduce((s, o) => s + (o.total || 0), 0)
   const { tier } = tierOf(spent)
   const benefits = [
-    { icon: Truck, text: "Envío gratis en compras desde $300.000" },
+    { icon: Truck, text: "Envío gratis a toda Colombia" },
     { icon: Star, text: "Acceso anticipado a ofertas y lanzamientos" },
     { icon: Crown, text: `Beneficios nivel ${tier.name}` },
   ]

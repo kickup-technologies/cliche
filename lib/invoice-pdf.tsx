@@ -198,8 +198,7 @@ export function InvoiceDocument({ order: o }: { order: Order }) {
 
         <Text style={s.legal}>
           Valores en pesos colombianos (COP), impuestos incluidos. Entrega estimada de 7 a 9 días
-          hábiles; envío gratuito en compras desde $300.000. Documento generado electrónicamente;
-          es válido sin firma ni sello.
+          hábiles. Documento generado electrónicamente; es válido sin firma ni sello.
         </Text>
 
         <View style={s.footer} fixed>

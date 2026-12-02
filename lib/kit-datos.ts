@@ -1,7 +1,6 @@
 import { DEFAULT_WHATSAPP } from "@/components/landing-maqueta/parts"
 import { supabase, isSupabaseConfigured, type Product } from "@/lib/supabase"
 import { CATALOG_AS_PRODUCTS } from "@/lib/catalog-data"
-import { parseFreeShippingThreshold } from "@/lib/pricing"
 import { isKitEligible, toKitAroma, type KitAroma } from "@/lib/kit-landing"
 
 /** Datos de SERVIDOR de las landings del armador (/arma-tu-kit y /coleccion-navidad). */
@@ -29,24 +28,9 @@ export async function loadAromas(): Promise<KitAroma[]> {
     .sort((a, b) => a.name.localeCompare(b.name, "es"))
 }
 
-export async function loadSettings(): Promise<{ freeShippingThreshold: number; whatsappNumber: string }> {
-  let threshold: unknown = null
-  if (isSupabaseConfigured) {
-    try {
-      const { data } = await supabase
-        .from("site_settings")
-        .select("key, value")
-        .eq("key", "free_shipping_threshold")
-      for (const row of data ?? []) threshold = row.value
-    } catch {
-      /* defaults */
-    }
-  }
-  return {
-    freeShippingThreshold: parseFreeShippingThreshold(threshold),
-    // Número oficial fijo (lib/entrega): el campo del panel se ignora.
-    whatsappNumber: DEFAULT_WHATSAPP,
-  }
+export async function loadSettings(): Promise<{ whatsappNumber: string }> {
+  // Número oficial fijo (lib/entrega): el campo del panel se ignora.
+  return { whatsappNumber: DEFAULT_WHATSAPP }
 }
 
 /**

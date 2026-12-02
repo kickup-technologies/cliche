@@ -187,7 +187,7 @@ function TiendaInner() {
               {/* Beneficios reales del pedido (los mismos del checkout). */}
               <ul className="tienda-banda">
                 <li><Zap size={17} aria-hidden="true" /><span>Llega en {ENTREGA_EN_LINEA}</span></li>
-                <li><Truck size={17} aria-hidden="true" /><span>{navidad ? `Para Navidad, pide hasta el ${AVISO_NAVIDAD.fechaCorta}` : "Envío gratis desde $300.000"}</span></li>
+                <li><Truck size={17} aria-hidden="true" /><span>{navidad ? `Para Navidad, pide hasta el ${AVISO_NAVIDAD.fechaCorta}` : "Envío gratis a toda Colombia"}</span></li>
               </ul>
 
               {/* Chips de familia: el menú lateral en celular. */}

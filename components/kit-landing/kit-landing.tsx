@@ -5,7 +5,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { useCart, type PackComponent } from "@/context/cart-context"
 import { useCAPI } from "@/lib/use-capi"
-import { PRICE_TIERS, SHIPPING_COST, TIER_BY_ID, UNIT_PRICE, type PriceTier } from "@/lib/pricing"
+import { PRICE_TIERS, TIER_BY_ID, separadoUnidades, type PriceTier } from "@/lib/pricing"
 import {
   CHRISTMAS_COMBO,
   CHRISTMAS_DEADLINE_LABEL,
@@ -29,8 +29,8 @@ import "./kit-landing.css"
  *   `addPack` (dispara AddToCart) y se paga con el `checkout()` del carrito
  *   (dispara InitiateCheckout) → /checkout → Mercado Pago. Mismo flujo que el
  *   PackBuilder de la ficha; el pedido lleva los aromas elegidos.
- * - Medios y condiciones reales: tarjeta, PSE o Nequi; envío de SHIPPING_COST,
- *   gratis desde el umbral del panel; entrega de 7 a 9 días hábiles; garantía
+ * - Medios y condiciones reales: tarjeta, PSE o Nequi; envío incluido en el
+ *   precio; entrega de 7 a 9 días hábiles; garantía
  *   y retracto de los términos.
  * - Aromas, notas, fotos, insignias, stock y calificaciones salen de la BD.
  */
@@ -58,7 +58,6 @@ function scrollToId(id: string) {
 
 interface Props {
   aromas: KitAroma[]
-  freeShippingThreshold: number
   whatsappNumber: string
   christmasAromaId: string | null
   christmasAromaName: string | null
@@ -70,7 +69,6 @@ interface Props {
 
 export function KitLanding({
   aromas,
-  freeShippingThreshold,
   whatsappNumber,
   christmasAromaId,
   christmasAromaName,
@@ -284,10 +282,8 @@ export function KitLanding({
       ? `Llevas ${picks.length} de ${tier.units} · elige ${missing} más`
       : `Elige ${tier.units} aromas`
 
-  // Totales del panel con la misma regla del checkout: envío gratis si el
-  // carrito completo (lo que ya había + este kit) llega al umbral.
+  // El envío ya va en el precio (lib/pricing), igual que en el checkout.
   const subtotal = cartTotal + tier.price
-  const shipping = subtotal >= freeShippingThreshold ? 0 : SHIPPING_COST
   const otherItems = items.length > 0
 
   const waNum = whatsappNumber
@@ -301,7 +297,7 @@ export function KitLanding({
     },
     {
       q: "¿Cuándo llega?",
-      a: `Lo despachamos desde Medellín y llega en ${ENTREGA_EN_LINEA}. El envío cuesta ${fmt(SHIPPING_COST)} y es gratis desde ${fmt(freeShippingThreshold)}.`,
+      a: `Lo despachamos desde Medellín y llega en ${ENTREGA_EN_LINEA}. El envío es gratis: ya va en el precio.`,
     },
     ...(showChristmasDeadline
       ? [{ q: "¿Llega para Navidad?", a: `Sí, si lo pides hasta ${CHRISTMAS_DEADLINE_LABEL}.` }]
@@ -337,7 +333,7 @@ export function KitLanding({
         <div className="topbar" aria-label="Condiciones">
           <span>{CONTRAENTREGA_ACTIVA ? "Pagas al recibir" : "Tarjeta, PSE o Nequi"}</span>
           <span>Llega en {ENTREGA_EN_LINEA.replace(" a ", "-")}</span>
-          <span>Gratis desde {fmt(freeShippingThreshold)}</span>
+          <span>Envío gratis</span>
           <span>Hecho en Medellín</span>
         </div>
         <header className="brand">
@@ -387,8 +383,8 @@ export function KitLanding({
               <span className="per">{base.label} · {fmt(perBottle(base))} por frasco</span>
             </div>
             <p className="cta-note" style={{ textAlign: "left", marginTop: -8 }}>
-              Por separado, {base.units} aromas cuestan {fmt(base.units * UNIT_PRICE)}.
-              {coleccion && <> Envío {fmt(SHIPPING_COST)}, gratis desde {fmt(freeShippingThreshold)}.</>}
+              Por separado, {base.units} aromas cuestan {fmt(separadoUnidades(base.units))} con un solo envío.
+              {coleccion && <> Envío gratis a toda Colombia.</>}
             </p>
             <ul className="assure">
               <li>{CONTRAENTREGA_ACTIVA ? "Pagas al recibir, o en línea si prefieres" : "Pagas en línea con tarjeta, PSE o Nequi"}</li>
@@ -415,7 +411,7 @@ export function KitLanding({
           {!coleccion && <div className="sizes" role="group" aria-label="Tamaño del kit">
             {KIT_TIERS.map((t) => {
               const flag = flagFor(t)
-              const separado = t.units * UNIT_PRICE
+              const separado = separadoUnidades(t.units)
               return (
                 <button
                   key={t.id}
@@ -648,9 +644,9 @@ export function KitLanding({
               {otherItems && <div><span>Lo que ya tenías en el carrito</span><span>{fmt(cartTotal)}</span></div>}
               <div>
                 <span>Envío</span>
-                <span>{shipping === 0 ? "Gratis" : `${fmt(shipping)} · gratis desde ${fmt(freeShippingThreshold)}`}</span>
+                <span>Gratis</span>
               </div>
-              <div className="grand"><span>Total</span><b>{fmt(subtotal + shipping)}</b></div>
+              <div className="grand"><span>Total</span><b>{fmt(subtotal)}</b></div>
             </div>
             <p className="pay-note">
               {CONTRAENTREGA_ACTIVA ? "Pagas al recibir o en línea" : "Pagas en línea con tarjeta, PSE o Nequi"} y llega en{" "}

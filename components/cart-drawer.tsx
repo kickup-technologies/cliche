@@ -6,7 +6,6 @@ import Link from "next/link"
 import { X, Plus, Minus, ShoppingBag, Trash2, Truck, Check, ChevronDown, CreditCard } from "lucide-react"
 import { useCart } from "@/context/cart-context"
 import { useSiteSettings } from "@/lib/use-site-settings"
-import { parseFreeShippingThreshold } from "@/lib/pricing"
 import type { Product } from "@/lib/supabase"
 import { PRODUCT_PLACEHOLDER } from "@/lib/placeholder"
 import { ENTREGA_EN_LINEA } from "@/lib/entrega"
@@ -23,7 +22,6 @@ function formatPrice(price: number) {
 export function CartDrawer() {
   const { items, removeItem, updateQuantity, total, itemCount, checkout, isCheckingOut, isDrawerOpen, closeDrawer, addItem } = useCart()
   const settings = useSiteSettings()
-  const FREE_SHIPPING = parseFreeShippingThreshold(settings.free_shipping_threshold)
   const [recommendations, setRecommendations] = useState<Product[]>([])
   const [openPacks, setOpenPacks] = useState<Record<string, boolean>>({})
 
@@ -65,8 +63,6 @@ export function CartDrawer() {
 
   if (!isDrawerOpen) return null
 
-  const remaining = Math.max(0, FREE_SHIPPING - total)
-  const progress = Math.min(100, (total / FREE_SHIPPING) * 100)
 
   return (
     <>
@@ -101,22 +97,9 @@ export function CartDrawer() {
         {/* Envío gratis arriba, a la vista apenas se abre (como en Bienestar). */}
         {items.length > 0 && (
           <div className="px-7 py-4 border-b" style={{ borderColor: `${BROWN}12`, background: "#FBF6F3" }}>
-            {/* Barra envío gratis */}
-            <div className="space-y-2">
-              {remaining > 0 ? (
-                <p className="text-[13px] text-center" style={{ color: `${BROWN}55` }}>
-                  Agrega <span className="font-semibold" style={{ color: BROWN }}>{formatPrice(remaining)}</span> más y el envío es{" "}
-                  <span className="font-semibold inline-flex items-center gap-0.5" style={{ color: TERRA }}><Truck className="w-3 h-3" />gratis</span>
-                </p>
-              ) : (
-                <p className="text-[13px] text-center font-semibold inline-flex items-center justify-center gap-1 w-full" style={{ color: TERRA }}>
-                  <Check className="w-3.5 h-3.5" /> ¡Tienes envío gratis!
-                </p>
-              )}
-              <div className="h-[3px] w-full overflow-hidden rounded-full" style={{ background: `${BROWN}10` }}>
-                <div className="h-full rounded-full transition-all duration-700" style={{ width: `${progress}%`, background: TERRA }} />
-              </div>
-            </div>
+            <p className="text-[13px] text-center font-semibold inline-flex items-center justify-center gap-1 w-full" style={{ color: TERRA }}>
+              <Check className="w-3.5 h-3.5" /> Envío gratis a toda Colombia
+            </p>
           </div>
         )}
 

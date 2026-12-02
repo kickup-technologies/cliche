@@ -15,12 +15,7 @@ export function AnnouncementBar() {
   const [isVisible, setIsVisible] = useState(true)
 
   const announcement = settings.announcement_text ?? ""
-  const freeShip = Number(settings.free_shipping_threshold ?? 300000)
   const enabled = settings.urgency_bar_enabled !== false
-
-  const freeShipLabel = new Intl.NumberFormat("es-CO", {
-    style: "currency", currency: "COP", minimumFractionDigits: 0,
-  }).format(freeShip)
 
   // Aviso de Navidad (fecha real, lib/aviso-navidad): se suma al anuncio
   // hasta el último día para pedir; después desaparece solo.
@@ -32,7 +27,7 @@ export function AnnouncementBar() {
   const marqueeItem = (
     <div className="flex shrink-0 items-center gap-2.5 px-5">
       <Zap className="w-3.5 h-3.5 flex-shrink-0 text-[#C4958A]" />
-      <span className="font-semibold text-[#FAF8F5]">{announcement || `Envío gratis en compras mayores a ${freeShipLabel}`}</span>
+      <span className="font-semibold text-[#FAF8F5]">{announcement || "Envío gratis a toda Colombia"}</span>
       <span className="text-[#FAF8F5]/30">•</span>
       {navidad && <>
         <Gift className="w-3.5 h-3.5 flex-shrink-0 text-[#C4958A]" />
@@ -55,7 +50,7 @@ export function AnnouncementBar() {
       {/* Tablet/PC: una línea estática centrada */}
       <div className="container mx-auto hidden items-center justify-center gap-3 px-10 py-2.5 text-sm font-medium sm:flex">
         <Zap className="w-3.5 h-3.5 flex-shrink-0 text-[#C4958A]" />
-        <span className="font-semibold text-[#FAF8F5]" data-cliche-edit="announcement_text" data-cliche-label="Texto del anuncio">{announcement || <>Envío gratis en compras mayores a <span className="text-[#C4958A]">{freeShipLabel}</span></>}</span>
+        <span className="font-semibold text-[#FAF8F5]" data-cliche-edit="announcement_text" data-cliche-label="Texto del anuncio">{announcement || "Envío gratis a toda Colombia"}</span>
         {navidad && <>
           <span className="text-[#FAF8F5]/30">•</span>
           <Gift className="w-3.5 h-3.5 flex-shrink-0 text-[#C4958A]" />

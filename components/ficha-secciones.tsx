@@ -28,7 +28,7 @@ const PASOS: { Icono: LucideIcon; titulo: string; texto: string }[] = [
 
 const ENVIO: { Icono: LucideIcon; titulo: string; texto: string }[] = [
   { Icono: Zap, titulo: `Llega en ${ENTREGA_EN_LINEA}`, texto: "Despachamos desde Medellín a toda Colombia." },
-  { Icono: Truck, titulo: "Envío gratis desde $300.000", texto: "Por debajo, el flete se calcula en el pago." },
+  { Icono: Truck, titulo: "Envío gratis a toda Colombia", texto: "El precio que ves ya lo incluye." },
   { Icono: RotateCcw, titulo: "Garantía de 30 días", texto: "Para cambios y devoluciones." },
   { Icono: ShieldCheck, titulo: "Pago protegido", texto: "Tarjeta, PSE o Nequi con Mercado Pago." },
 ]

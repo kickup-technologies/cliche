@@ -405,7 +405,7 @@ export function EditorPaginaProducto({ product, nuevo = false, onClose, onSaved 
               {/* Trust signals — misma fila que la ficha */}
               <div className="grid grid-cols-3 pt-5 mt-1 border-t border-foreground/[0.06] divide-x divide-foreground/[0.06] pointer-events-none select-none">
                 {[
-                  { Icon: Truck, label: "Envío gratis +$300k" },
+                  { Icon: Truck, label: "Envío gratis" },
                   { Icon: ShieldCheck, label: "Pago 100% seguro" },
                   { Icon: BadgeCheck, label: "30 días garantía" },
                 ].map(({ Icon, label }) => (

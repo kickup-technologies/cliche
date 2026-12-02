@@ -2,7 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, RotateCcw, ShieldCheck, Truck, Zap } from "lucide-react"
 import { ENTREGA_EN_LINEA } from "@/lib/entrega"
-import { PRICE_TIERS, tierSavings } from "@/lib/pricing"
+import { PRICE_TIERS, UNIT_PRICE, tierSavings } from "@/lib/pricing"
 
 /**
  * Portada del inicio (7-nov-2026, como la de Bienestar by Cliché): foto real
@@ -19,12 +19,12 @@ export function PortadaCliche() {
       <div className="portada-cl-texto">
         <span className="portada-cl-eyebrow">Hechos en Colombia · Llega en {ENTREGA_EN_LINEA}</span>
         <h1 id="portada-titulo">Aromas en spray para tu casa, tu ropa y tu marca</h1>
-        <p>25 aromas en 5 familias · 250 ml · $78.000</p>
+        <p>25 aromas en 5 familias · 250 ml · ${UNIT_PRICE.toLocaleString("es-CO")}</p>
         <div className="portada-cl-botones">
           <Link className="portada-cl-btn is-primario" href="/catalogo">Elegir mi aroma</Link>
           <Link className="portada-cl-btn" href="/arma-tu-kit">Armar mi kit</Link>
         </div>
-        <small className="portada-cl-nota">Envío gratis desde $300.000</small>
+        <small className="portada-cl-nota">Envío gratis a toda Colombia</small>
       </div>
     </section>
   )
@@ -94,7 +94,7 @@ export function KitsCliche() {
 export function GarantiasCliche() {
   const items = [
     { Icono: Zap, titulo: `Llega en ${ENTREGA_EN_LINEA}`, texto: "Desde Medellín a toda Colombia." },
-    { Icono: Truck, titulo: "Envío gratis", texto: "En compras desde $300.000 a toda Colombia." },
+    { Icono: Truck, titulo: "Envío gratis", texto: "A toda Colombia, en todos los aromas." },
     { Icono: RotateCcw, titulo: "Garantía de 30 días", texto: "Para cambios y devoluciones." },
     { Icono: ShieldCheck, titulo: "Pago protegido", texto: "Tarjeta, PSE o Nequi con Mercado Pago." },
   ]

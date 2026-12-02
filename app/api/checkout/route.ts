@@ -3,7 +3,7 @@ import { MercadoPagoConfig, Preference } from "mercadopago"
 import { supabase, createServerClient } from "@/lib/supabase"
 import { getSupabaseServer } from "@/lib/supabase/server"
 import { rateLimit } from "@/lib/rate-limit"
-import { parseVariantId, TIER_BY_ID, SHIPPING_COST, parseFreeShippingThreshold } from "@/lib/pricing"
+import { baseDescuento, parseVariantId, TIER_BY_ID } from "@/lib/pricing"
 import { siteUrl } from "@/lib/site-url"
 import { CONTRAENTREGA_ACTIVA, ESTADO_COD_NUEVO, PREFIJO_COD, celularValido } from "@/lib/contraentrega"
 import { sendPurchaseCAPI } from "@/lib/capi-server"
@@ -300,36 +300,19 @@ export async function POST(req: NextRequest) {
       if (redemption) return invalidCoupon()
 
       // REGLA DE NEGOCIO (innegociable): el descuento aplica SOLO al valor de
-      // los productos. Se topa al subtotal para que NUNCA toque el costo de
-      // envío — el envío se cobra completo siempre (salvo umbral de envío gratis).
+      // los productos. Se topa a baseDescuento para que NUNCA toque el envío,
+      // que ya va incluido en el precio.
       if (discount.type === "percentage") {
-        discount_amount = Math.round((subtotal * discount.value) / 100)
+        discount_amount = Math.round((baseDescuento(subtotal) * discount.value) / 100)
       } else {
         discount_amount = Number(discount.value)
       }
-      discount_amount = Math.min(discount_amount, subtotal)
+      discount_amount = Math.min(discount_amount, baseDescuento(subtotal))
       validatedCode = code
     }
 
-    // ── Total final calculado en el servidor ──
-    // Umbral de envío gratis: se lee del setting del admin (el mismo que ve la
-    // tienda) para que el cobro y lo que se muestra siempre coincidan. Fallback
-    // robusto si el setting falta o es inválido.
-    const { data: shipSetting } = await supabase
-      .from("site_settings")
-      .select("value")
-      .eq("key", "free_shipping_threshold")
-      .maybeSingle()
-    const FREE_SHIPPING = parseFreeShippingThreshold(shipSetting?.value)
-    // Producto de prueba de pagos (slug "prueba"): exento de envío para que el
-    // total sea EXACTAMENTE su precio ($1.000) al validar la pasarela.
-    const shippingExempt =
-      safeItems.length > 0 &&
-      safeItems.every((it) => it.kind === "unit" && productMap.get(it.product_id)?.slug === "prueba")
-    const shipping = subtotal >= FREE_SHIPPING || shippingExempt ? 0 : SHIPPING_COST
-    // total = (productos − descuento) + envío. Como el descuento viene topado
-    // al subtotal, el total SIEMPRE incluye el envío completo.
-    const total = Math.max(0, subtotal - discount_amount) + shipping
+    // ── Total final: el envío ya va en el precio de cada línea (lib/pricing). ──
+    const total = Math.max(0, subtotal - discount_amount)
 
     const reference = `${cod ? PREFIJO_COD : "cliche_"}${Date.now()}_${Math.random().toString(36).slice(2, 7)}`
 
