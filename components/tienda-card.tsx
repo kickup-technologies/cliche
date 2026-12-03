@@ -46,6 +46,7 @@ export function TiendaCard({ product, onAdd }: { product: Product; onAdd: (p: Pr
           <Heart size={17} fill={fav ? "currentColor" : "none"} />
         </button>
         {product.badge && <span className="tienda-sello">{product.badge}</span>}
+        <span className="tienda-ml">250 ml</span>
       </div>
       <div className="tienda-info">
         <h3><Link href={`/productos/${product.slug}`}>{nombreCorto(product)}</Link></h3>
@@ -71,6 +72,7 @@ export function TarjetaColeccion() {
           <Image src={COLECCION_FOTO} alt={`${COLECCION_NOMBRE}: Navidad, Calor de Lana, Tierra y Sello de Dios`} fill quality={85} sizes="(max-width:700px) 46vw, (max-width:1100px) 30vw, 260px" />
         </Link>
         <span className="tienda-sello">{bf ? "BLACK FRIDAY" : "NAVIDAD"}</span>
+        <span className="tienda-ml">4 × 250 ml</span>
       </div>
       <div className="tienda-info">
         <h3><Link href={COLECCION_PATH}>{COLECCION_NOMBRE}</Link></h3>

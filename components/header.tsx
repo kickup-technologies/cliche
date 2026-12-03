@@ -37,14 +37,14 @@ const navigation: { name: string; href: string; highlight?: boolean; submenu?: {
     ],
   },
   { name: "Arma tu kit", href: "/arma-tu-kit", highlight: true },
-  { name: "Para empresas", href: "/empresas" },
+  { name: "Para marcas", href: "/empresas" },
 ]
 
 // Menú móvil — listas planas, editoriales (sin acordeones ni tarjetas).
 const MOBILE_EXPLORE = [
   { name: "Tienda", href: "/catalogo", icon: Leaf },
   { name: "Arma tu kit", href: "/arma-tu-kit", icon: Gift, dot: true },
-  { name: "Para empresas", href: "/empresas", icon: Building2 },
+  { name: "Para marcas", href: "/empresas", icon: Building2 },
   { name: "Blog", href: "/blog", icon: Newspaper },
   { name: "Nosotros", href: "/nosotros", icon: Users },
 ]

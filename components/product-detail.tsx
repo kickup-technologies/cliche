@@ -15,6 +15,7 @@ import { ENTREGA_EN_LINEA } from "@/lib/entrega"
 import { CuentaRegresiva } from "@/components/cuenta-regresiva"
 import { AtajosFicha, KitsFicha, LAMINAS, LaminaFicha, SeccionesFicha } from "@/components/ficha-secciones"
 import { PedidoRapido } from "@/components/pedido-rapido"
+import { SEGMENT_LABEL, segmentsForSlug } from "@/lib/segments"
 
 const SprayBottle3D = dynamic(
   () => import("@/components/spray-bottle-3d").then((m) => m.SprayBottle3D),
@@ -498,6 +499,13 @@ export function ProductDetail({ product, related }: Props) {
                 {product.name}
               </h1>
 
+              {/* Formato y uso a la vista: el frasco es de 250 ml y el aroma
+                  es para marcas (local, prendas, pedidos) y también para casa. */}
+              <p className="pdp-formato-cl">
+                <b>Spray de 250 ml</b>
+                <span>Para tu marca, tu tienda y tu casa</span>
+              </p>
+
               {/* Notas aromáticas — teaser olfativo bajo el título */}
               {notes.length > 0 && (
                 <div className="flex flex-wrap items-center gap-2 -mt-1">
@@ -516,6 +524,7 @@ export function ProductDetail({ product, related }: Props) {
                   ${tierPrice.toLocaleString("es-CO")}
                   <span className="text-sm font-normal text-muted-foreground ml-1.5">COP</span>
                 </span>
+                <span className="pdp-precio-ml">{tier.units > 1 ? `${tier.units} frascos de 250 ml` : "1 frasco de 250 ml"}</span>
                 {tier.units > 1 ? (
                   <>
                     <span className="text-xs font-medium text-primary bg-primary/8 border border-primary/15 rounded-full px-2.5 py-0.5">
@@ -575,6 +584,22 @@ export function ProductDetail({ product, related }: Props) {
                   reemplaza la "oferta especial para ti" de 30 minutos que se
                   reiniciaba en cada visita. */}
               <CuentaRegresiva className="pdp-cuenta" />
+
+              {/* Para marcas: a qué tipo de marca le va este aroma (documento de
+                  distribuidores, lib/segments) y la entrada a cotizar volumen. */}
+              {!isTestProduct && (() => {
+                const segs = segmentsForSlug(product.slug).map((k) => SEGMENT_LABEL[k]).filter(Boolean).slice(0, 3)
+                return (
+                  <Link href="/empresas" className="pdp-marca-cl">
+                    <span className="pdp-marca-cl-titulo">¿Es para tu marca o tu negocio?</span>
+                    <span className="pdp-marca-cl-texto">
+                      {segs.length > 0 ? `Ideal para ${segs.join(", ").toLowerCase()}. ` : ""}
+                      Cotizamos por volumen y creamos un aroma exclusivo para tu marca.
+                    </span>
+                    <span className="pdp-marca-cl-cta">Cotizar para mi marca →</span>
+                  </Link>
+                )
+              })()}
 
               {/* La primera parte de la historia; la completa va en "La historia",
                   más abajo (antes salía entera dos veces). */}
