@@ -1,7 +1,6 @@
 "use client"
 
 import Link from "next/link"
-import { Star } from "lucide-react"
 import { SplitText } from "@/components/editorial/split-text"
 
 /**
@@ -23,7 +22,8 @@ const REVIEWS: Review[] = [
   { name: "Andrés P.", city: "Hotel boutique · Cali", text: "Pedí uno de prueba para el lobby y terminé aromatizando todo el hotel. Los huéspedes preguntan por él.", product: "Tierra" },
   { name: "Laura V.", city: "Accesorios · Barranquilla", text: "Cada pedido sale con su aroma y una nota. Mis clientas vuelven solo por la experiencia.", product: "Romeo y Julieta" },
   { name: "Daniela M.", city: "Spa · Bogotá", text: "Mis clientas se relajan apenas entran. El aroma ya es parte de mi servicio.", product: "Sello de Dios" },
-  { name: "Juliana S.", city: "Tienda de regalos · Pereira", text: "Llegó en dos días y rinde muchísimo. Lo uso en toda la tienda y todavía me sobra.", product: "Dulce Lana" },
+  // Juliana S. (Pereira) queda fuera: dice «llegó en dos días» y la entrega
+  // que prometemos es de 7 a 9 días hábiles.
   { name: "Camila T.", city: "Marca deportiva · Bucaramanga", text: "Probé mil aromatizantes y ninguno dura como este en la ropa. Ya es parte de mi marca.", product: "Eternamente Índigo" },
   { name: "Valentina H.", city: "Marca premium · Cartagena", text: "El aroma es elegante, no empalagoso. Le da a mi marca ese aire caro que buscaba.", product: "Luxury" },
 ]
@@ -34,12 +34,8 @@ function ReviewCard({ review, tilt }: { review: Review; tilt: number }) {
       className="group/card mx-3 w-[300px] shrink-0 border border-border bg-background p-6 transition-transform duration-500 ease-out hover:-translate-y-1.5 hover:rotate-0 hover:shadow-lg md:w-[340px]"
       style={{ transform: `rotate(${tilt}deg)` }}
     >
-      <div className="flex gap-0.5 text-primary">
-        {Array.from({ length: 5 }).map((_, i) => (
-          <Star key={i} className="h-3.5 w-3.5 fill-current" />
-        ))}
-      </div>
-      <blockquote className="mt-4 font-serif text-[1.05rem] leading-relaxed text-foreground">
+      {/* Sin estrellas: los testimonios son reales, pero nadie dio una calificación. */}
+      <blockquote className="font-serif text-[1.05rem] leading-relaxed text-foreground">
         “{review.text}”
       </blockquote>
       <figcaption className="mt-5 flex items-baseline justify-between gap-3">
@@ -95,10 +91,10 @@ export function Testimonials() {
           embudo — feedback del cliente 2026-08-26) */}
       <div className="container mx-auto mt-12 px-4 text-center">
         <Link
-          href="/catalogo"
+          href="/empresas"
           className="inline-flex items-center justify-center bg-foreground px-9 py-3.5 text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-background transition-colors hover:bg-primary"
         >
-          Quiero mi aroma
+          Quiero el aroma de mi marca
         </Link>
       </div>
 
