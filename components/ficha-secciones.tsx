@@ -30,7 +30,7 @@ const ENVIO: { Icono: LucideIcon; titulo: string; texto: string }[] = [
   { Icono: Zap, titulo: `Llega en ${ENTREGA_EN_LINEA}`, texto: "Despachamos desde Medellín a toda Colombia." },
   { Icono: Truck, titulo: "Envío gratis a toda Colombia", texto: "El precio que ves ya lo incluye." },
   { Icono: RotateCcw, titulo: "Garantía de 30 días", texto: "Para cambios y devoluciones." },
-  { Icono: ShieldCheck, titulo: "Pago protegido", texto: "Tarjeta, PSE o Nequi con Mercado Pago." },
+  { Icono: ShieldCheck, titulo: "Pagas al recibir", texto: "En efectivo cuando llega, o en línea con tarjeta, PSE o Nequi." },
 ]
 
 export const LAMINAS: { id: string; label: string; Icono: LucideIcon }[] = [

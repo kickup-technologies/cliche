@@ -97,7 +97,7 @@ export function GarantiasCliche() {
     { Icono: Zap, titulo: `Llega en ${ENTREGA_EN_LINEA}`, texto: "Desde Medellín a toda Colombia." },
     { Icono: Truck, titulo: "Envío gratis", texto: "A toda Colombia, en todos los aromas." },
     { Icono: RotateCcw, titulo: "Garantía de 30 días", texto: "Para cambios y devoluciones." },
-    { Icono: ShieldCheck, titulo: "Pago protegido", texto: "Tarjeta, PSE o Nequi con Mercado Pago." },
+    { Icono: ShieldCheck, titulo: "Pagas al recibir", texto: "En efectivo cuando llega, o en línea con tarjeta, PSE o Nequi." },
   ]
   return (
     <section className="garantias-cl" aria-label="Garantías de Cliché">

@@ -42,7 +42,7 @@ export function Faq() {
   const [open, setOpen] = useState<number | null>(0)
 
   return (
-    <section className="bg-background py-20 md:py-28">
+    <section id="preguntas" className="bg-background py-20 md:py-28">
       <div className="container mx-auto max-w-3xl px-4">
         <div className="mb-12 text-center">
           <p className="mb-3 text-[0.7rem] font-semibold uppercase tracking-[0.3em] text-primary">

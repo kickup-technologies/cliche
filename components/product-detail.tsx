@@ -16,6 +16,7 @@ import { CuentaRegresiva } from "@/components/cuenta-regresiva"
 import { AtajosFicha, KitsFicha, LAMINAS, LaminaFicha, SeccionesFicha } from "@/components/ficha-secciones"
 import { PedidoRapido } from "@/components/pedido-rapido"
 import { SEGMENT_LABEL, segmentsForSlug } from "@/lib/segments"
+import { BrandLogos } from "@/components/editorial/brand-logos"
 
 const SprayBottle3D = dynamic(
   () => import("@/components/spray-bottle-3d").then((m) => m.SprayBottle3D),
@@ -725,6 +726,10 @@ export function ProductDetail({ product, related }: Props) {
               dangerouslySetInnerHTML={{ __html: product.page_content }}
             />
           )}
+
+          {/* Prueba social real: las marcas que ya usan aromas Cliché (lib/brands),
+              la misma franja del inicio, antes de las secciones de la ficha. */}
+          {!isTestProduct && <div className="mb-14 -mx-4 sm:-mx-6"><BrandLogos /></div>}
 
           {/* Secciones abiertas (ficha v2, como la de Bienestar): por qué te va a
               gustar, cómo se usa, envío y garantía, preguntas y la historia.
