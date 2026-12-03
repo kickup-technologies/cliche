@@ -48,7 +48,7 @@ export const SEO_PAGES = [
     label: "Inicio",
     title: "Cliché Colombia — Aromas que Transforman tu Espacio",
     description:
-      "Aromas artesanales para el hogar y la ropa. Difusores, esencias y kits de aromaterapia 100% naturales. Fabricados en Colombia. Envío gratis en compras mayores a $300.000 COP.",
+      "Aromas artesanales para el hogar y la ropa. Difusores, esencias y kits de aromaterapia 100% naturales. Fabricados en Colombia. Envío gratis a toda Colombia.",
   },
   {
     path: "/catalogo",

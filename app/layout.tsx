@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     default: 'Cliché Colombia — Aromas que Transforman tu Espacio',
     template: '%s | Cliché Colombia',
   },
-  description: 'Aromas artesanales para el hogar y la ropa. Difusores, esencias y kits de aromaterapia 100% naturales. Fabricados en Colombia. Envío gratis en compras mayores a $300.000 COP.',
+  description: 'Aromas artesanales para el hogar y la ropa. Difusores, esencias y kits de aromaterapia 100% naturales. Fabricados en Colombia. Envío gratis a toda Colombia.',
   keywords: ['aromas hogar', 'difusor aromas', 'aromaterapia Colombia', 'esencias naturales', 'marketing olfativo', 'cliché aromas', 'cliché colombia'],
   authors: [{ name: 'Cliché Colombia' }],
   creator: 'Cliché Colombia',

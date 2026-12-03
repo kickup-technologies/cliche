@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server"
 import { createServerClient } from "@/lib/supabase"
 import { getSupabaseServer } from "@/lib/supabase/server"
 import { rateLimit } from "@/lib/rate-limit"
+import { baseDescuento } from "@/lib/pricing"
 
 export async function POST(req: NextRequest) {
   // Anti-fuerza-bruta de códigos: máx. 20 intentos por IP por minuto
@@ -70,14 +71,14 @@ export async function POST(req: NextRequest) {
     }
 
     // Calcular descuento — aplica SOLO al subtotal de productos (nunca al
-    // envío): se topa al subtotal, igual que en /api/checkout.
+    // envío incluido): se topa a baseDescuento, igual que en /api/checkout.
     let discount_amount = 0
     if (discount.type === "percentage") {
-      discount_amount = Math.round((subtotal * discount.value) / 100)
+      discount_amount = Math.round((baseDescuento(subtotal) * discount.value) / 100)
     } else {
       discount_amount = Number(discount.value)
     }
-    discount_amount = Math.min(discount_amount, subtotal)
+    discount_amount = Math.min(discount_amount, baseDescuento(subtotal))
 
     return NextResponse.json({
       valid: true,

@@ -262,7 +262,7 @@ export async function sendWelcomeEmail(to: string): Promise<void> {
       ${button(`${appUrl()}/catalogo`, "Descubrir los aromas")}
       ${hr}
       <p style="margin:0;font-family:Arial,sans-serif;font-size:12px;line-height:1.9;color:${C.faint};">
-        Env&iacute;o gratis desde $300.000 &nbsp;&middot;&nbsp; Garant&iacute;a de 30 d&iacute;as &nbsp;&middot;&nbsp; Hecho en Colombia
+        Env&iacute;o gratis a toda Colombia &nbsp;&middot;&nbsp; Garant&iacute;a de 30 d&iacute;as &nbsp;&middot;&nbsp; Hecho en Colombia
       </p>
     </div>`
 

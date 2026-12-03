@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react"
 import Image from "next/image"
 import { X, Plus, Minus, Check, Sparkles } from "lucide-react"
 import { useCart } from "@/context/cart-context"
-import { PRICE_TIERS, TIER_BY_ID, UNIT_PRICE, tierSavings, type PriceTier } from "@/lib/pricing"
+import { PRICE_TIERS, TIER_BY_ID, separadoUnidades, tierSavings, type PriceTier } from "@/lib/pricing"
 import type { Product } from "@/lib/supabase"
 import { PRODUCT_PLACEHOLDER } from "@/lib/placeholder"
 
@@ -299,7 +299,7 @@ export function PackBuilder({
               </p>
               <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
                 <span className="font-serif text-2xl" style={{ color: CAFE }}>{fmt(tier.price)}</span>
-                <span className="text-xs line-through" style={{ color: `${CAFE}66` }}>{fmt(tier.units * UNIT_PRICE)}</span>
+                <span className="text-xs line-through" style={{ color: `${CAFE}66` }}>{fmt(separadoUnidades(tier.units))}</span>
                 <span className="text-[11px] font-semibold" style={{ color: TERRA }}>
                   Ahorras {fmt(tierSavings(tier))}
                 </span>

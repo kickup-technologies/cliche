@@ -1,3 +1,4 @@
+import { ENVIO_INCLUIDO, UNIT_PRICE } from "@/lib/pricing"
 import type { Product } from "@/lib/supabase"
 
 /**
@@ -33,15 +34,17 @@ export const BLACK_FRIDAY = {
 export const enBlackFriday = (ahora = Date.now()) => ahora >= BLACK_FRIDAY.desde && ahora < BLACK_FRIDAY.hasta
 
 export const COLECCION_CANTIDADES = [1, 2, 3] as const
-export const PRECIO_COLECCION = 190_000
+/** Una Colección, con el envío incluido. Dos o más siguen a 190.000 cada una: ya iban con envío gratis. */
+export const PRECIO_COLECCION = 190_000 + ENVIO_INCLUIDO
+const PRECIO_VARIAS = 190_000
 /** Precio de CADA Colección al llevar 2 o 3 en Black Friday ($342.000 y $480.000). */
 const PRECIO_BF: Record<number, number> = { 2: 171_000, 3: 160_000 }
 
 export const cantidadColeccion = (n: unknown) => ((COLECCION_CANTIDADES as readonly number[]).includes(Number(n)) ? Number(n) : 1)
-export const precioColeccion = (n: number, bf: boolean) => (bf && PRECIO_BF[n]) || PRECIO_COLECCION
+export const precioColeccion = (n: number, bf: boolean) => (bf && PRECIO_BF[n]) || (n > 1 ? PRECIO_VARIAS : PRECIO_COLECCION)
 export const totalColecciones = (n: number, bf: boolean) => precioColeccion(n, bf) * n
-/** Lo que valen esos frascos comprados por separado (lo tachado). */
-export const separadoColecciones = (aromas: { price: number }[], n: number) => aromas.reduce((s, a) => s + a.price, 0) * n
+/** Lo que valen esos frascos por separado, sin contar el envío (lo tachado). */
+export const separadoColecciones = (aromas: unknown[], n: number) => aromas.length * (UNIT_PRICE - ENVIO_INCLUIDO) * n
 
 /** Los aromas de la Colección en su orden, con los productos que haya. */
 export function aromasColeccion(productos: Product[]): Product[] {

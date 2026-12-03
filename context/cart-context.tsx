@@ -4,7 +4,7 @@ import { createContext, useContext, useState, useEffect, useCallback, type React
 import type { Product } from "@/lib/supabase"
 import { useCAPI } from "@/lib/use-capi"
 import { catalogContentIds } from "@/lib/content-ids"
-import type { PriceTier } from "@/lib/pricing"
+import { ENVIO_INCLUIDO, TIER_BY_ID, UNIT_PRICE, parseVariantId, separadoUnidades, type PriceTier } from "@/lib/pricing"
 import { PRODUCT_PLACEHOLDER } from "@/lib/placeholder"
 
 /** Componente de un kit personalizado: un aroma concreto y cuántos frascos. */
@@ -27,6 +27,15 @@ export interface CartItem {
   quantity: number
   // Presente solo en líneas de "kit personalizado" (varios aromas, precio fijo del tier).
   pack?: PackMeta
+}
+
+/** Un carrito guardado trae el precio del día en que se armó: se pone el vigente
+ *  (el que cobra el servidor), ya con el envío incluido. */
+function conPrecioVigente(it: CartItem): CartItem {
+  const { product } = it
+  const tier = it.pack ? TIER_BY_ID[it.pack.tier] : product.id.includes("::") ? parseVariantId(product.id).tier : null
+  const price = tier ? tier.price : product.price === UNIT_PRICE - ENVIO_INCLUIDO ? UNIT_PRICE : product.price
+  return price === product.price ? it : { ...it, product: { ...product, price } }
 }
 
 interface CartContextType {
@@ -65,7 +74,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     try {
       const saved = localStorage.getItem("cliche-cart")
-      if (saved) setItems(JSON.parse(saved))
+      if (saved) setItems((JSON.parse(saved) as CartItem[]).map(conPrecioVigente))
     } catch {}
     setHydrated(true)
   }, [])
@@ -112,7 +121,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       name: `Kit personalizado x${tier.units}`,
       slug: "kit-personalizado",
       price: tier.price,
-      original_price: tier.units * 78000,
+      original_price: separadoUnidades(tier.units),
       description: aromaNames.join(" · "),
       image_url: components[0]?.image_url || PRODUCT_PLACEHOLDER,
       image_urls: [],
@@ -157,7 +166,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const clearCart = useCallback(() => setItems([]), [])
   // Reemplaza el carrito completo (lo usa la sincronización con la cuenta).
-  const replaceCart = useCallback((next: CartItem[]) => setItems(next), [])
+  const replaceCart = useCallback((next: CartItem[]) => setItems(next.map(conPrecioVigente)), [])
 
   const total = items.reduce((sum, i) => sum + i.product.price * i.quantity, 0)
   const itemCount = items.reduce((sum, i) => sum + i.quantity, 0)

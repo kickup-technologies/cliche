@@ -1,3 +1,4 @@
+import { UNIT_PRICE } from "@/lib/pricing"
 import type { Product } from "@/lib/supabase"
 
 /**
@@ -19,7 +20,7 @@ export interface CatalogProduct extends Product {
   recommendedFor: string
 }
 
-const PRICE = 78000
+const PRICE = UNIT_PRICE
 const BASE = new Date("2026-01-01T00:00:00Z").getTime()
 
 function make(

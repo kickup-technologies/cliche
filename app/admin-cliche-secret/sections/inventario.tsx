@@ -89,7 +89,7 @@ export function InventarioSection({ products, onRefresh }: { products: Product[]
    *  Guardar lo crea. La ficha rápida (popup) queda para el lápiz. */
   function openNew() {
     const demo = {
-      id: "", name: "", slug: "", price: 78000, original_price: null, description: "", description_title: "",
+      id: "", name: "", slug: "", price: 98000, original_price: null, description: "", description_title: "",
       category: "", image_urls: [], image_url: "", page_content: "", stock: 50, rating: 4.8, reviews: 0, is_active: true,
     } as unknown as Product
     setPageEditor({ product: demo, nuevo: true })
@@ -483,7 +483,7 @@ export function InventarioSection({ products, onRefresh }: { products: Product[]
                     value={modal.product.price ?? ""}
                     onChange={e => setField("price", e.target.value ? Number(e.target.value) : 0)}
                     className="w-full px-3 py-2.5 rounded-xl border border-[#2D1A14]/15 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#A67163]/40"
-                    placeholder="78000"
+                    placeholder="98000"
                   />
                 </div>
                 <div>

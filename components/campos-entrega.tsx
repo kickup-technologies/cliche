@@ -186,14 +186,14 @@ export function CamposEntrega({ e, conNotas = false }: { e: Entrega; conNotas?: 
 }
 
 /** Opción de envío marcada (como la de EasySell). */
-export function OpcionEnvio({ gratis, costo }: { gratis: boolean; costo: number }) {
+export function OpcionEnvio() {
   return (
     <div className="cod-envio">
       <span className="cod-envio-titulo">Opciones de envío</span>
       <div className="cod-envio-op">
         <span className="cod-envio-radio" aria-hidden="true" />
         <span>Envío a toda Colombia · llega en {ENTREGA_EN_LINEA}</span>
-        <strong>{gratis ? "Gratis" : `$${costo.toLocaleString("es-CO")}`}</strong>
+        <strong>Gratis</strong>
       </div>
     </div>
   )

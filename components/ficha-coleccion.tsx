@@ -12,7 +12,6 @@ import { PedidoRapido } from "@/components/pedido-rapido"
 import { AtajosFicha, SeccionesFicha } from "@/components/ficha-secciones"
 import { useCAPI } from "@/lib/use-capi"
 import { useSiteSettings } from "@/lib/use-site-settings"
-import { parseFreeShippingThreshold, SHIPPING_COST } from "@/lib/pricing"
 import { ENTREGA_EN_LINEA } from "@/lib/entrega"
 import { CONTRAENTREGA_ACTIVA } from "@/lib/contraentrega"
 import { AVISO_NAVIDAD } from "@/lib/aviso-navidad"
@@ -75,7 +74,6 @@ export function FichaColeccion({ product, aromas }: { product: Product; aromas: 
 
   const total = totalColecciones(cantidad, bf)
   const separado = separadoColecciones(aromas, cantidad)
-  const umbral = parseFreeShippingThreshold(siteSettings.free_shipping_threshold)
   const textoComprar = (cantidad > 1 ? `Llevar ${cantidad} Colecciones` : "Comprar ahora").toUpperCase()
   const ids = aromas.map((a) => a.id)
   const galeria = product.image_urls.length ? product.image_urls : [COLECCION_FOTO]
@@ -161,7 +159,7 @@ export function FichaColeccion({ product, aromas }: { product: Product; aromas: 
                   <s>{fmt(separado)}</s>
                   <em>por separado</em>
                 </p>
-                <p className="text-[13px] text-muted-foreground mt-1">Impuestos incluidos · llega en {ENTREGA_EN_LINEA}</p>
+                <p className="text-[13px] text-muted-foreground mt-1">Impuestos y envío incluidos · llega en {ENTREGA_EN_LINEA}</p>
               </div>
 
               <div className="col-oferta">
@@ -190,7 +188,7 @@ export function FichaColeccion({ product, aromas }: { product: Product; aromas: 
                     )
                   })}
                 </fieldset>
-                <p className="col-nota">Tachado: lo que valen esos frascos por separado.</p>
+                <p className="col-nota">Tachado: lo que valen esos frascos por separado, sin contar el envío.</p>
               </div>
 
               <div ref={ctaRef}>
@@ -231,7 +229,7 @@ export function FichaColeccion({ product, aromas }: { product: Product; aromas: 
                 </ul>
                 <ul className="col-condiciones">
                   <li><Check size={15} aria-hidden="true" /> Entrega estimada de {ENTREGA_EN_LINEA}</li>
-                  <li><Check size={15} aria-hidden="true" /> {total >= umbral ? "Envío gratis en este pedido" : `Envío ${fmt(SHIPPING_COST)} · gratis desde ${fmt(umbral)}`}</li>
+                  <li><Check size={15} aria-hidden="true" /> Envío gratis a toda Colombia</li>
                   <li><Check size={15} aria-hidden="true" /> Garantía de 30 días</li>
                 </ul>
                 {AVISO_NAVIDAD.activo && <p className="col-navidad"><b>Navidad:</b> pide hasta el {AVISO_NAVIDAD.fechaLimite} y llega antes del 24.</p>}

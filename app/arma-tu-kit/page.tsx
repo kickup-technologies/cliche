@@ -9,7 +9,7 @@ import { CHRISTMAS_DEADLINE } from "@/lib/kit-landing-content"
  * el Footer de la tienda: la maqueta trae su propia cabecera (logo + WhatsApp)
  * y su pie legal, y es una página de destino de pauta.
  *
- * Server component: lee aromas, envío gratis, WhatsApp y calificaciones reales
+ * Server component: lee aromas, WhatsApp y calificaciones reales
  * de la BD; el armador interactivo vive en <KitLanding/>.
  * ISR cada 5 min (igual que el layout) para no consultar la BD por visita.
  */
@@ -25,7 +25,6 @@ export default async function ArmaTuKitPage() {
   return (
     <KitLanding
       aromas={aromas}
-      freeShippingThreshold={settings.freeShippingThreshold}
       whatsappNumber={settings.whatsappNumber}
       christmasAromaId={christmas?.id ?? null}
       christmasAromaName={christmas ? shortAromaName(christmas.fullName) : null}

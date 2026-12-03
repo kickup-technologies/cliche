@@ -38,8 +38,7 @@ export function TiendaSection({ settings, onSettingsUpdate }: TiendaSectionProps
   }
 
   const textFields = [
-    { key: "announcement_text",       label: "Texto de la barra de anuncio",       placeholder: "Envío gratis a partir de $150.000" },
-    { key: "free_shipping_threshold", label: "Mínimo para envío gratis (COP)",      placeholder: "150000", type: "number" },
+    { key: "announcement_text",       label: "Texto de la barra de anuncio",       placeholder: "Envío gratis a toda Colombia" },
     { key: "whatsapp_message",        label: "Mensaje predeterminado WhatsApp",     placeholder: "Hola, me interesa..." },
     { key: "hero_title",              label: "Título del hero",                      placeholder: "Aromas que transforman tu hogar" },
     { key: "hero_subtitle",           label: "Subtítulo del hero",                  placeholder: "Fragancias artesanales..." },
@@ -62,11 +61,11 @@ export function TiendaSection({ settings, onSettingsUpdate }: TiendaSectionProps
       {/* Text fields */}
       <div className="bg-white rounded-2xl border border-[#2D1A14]/8 p-6 space-y-5">
         <h3 className="text-sm font-semibold text-[#2D1A14] mb-1">Configuración general</h3>
-        {textFields.map(({ key, label, placeholder, type }) => (
+        {textFields.map(({ key, label, placeholder }) => (
           <div key={key}>
             <label className="text-xs font-semibold uppercase tracking-widest text-[#2D1A14]/50 mb-1.5 block">{label}</label>
             <input
-              type={type || "text"}
+              type="text"
               value={local[key] || ""}
               onChange={e => setField(key, e.target.value)}
               placeholder={placeholder}

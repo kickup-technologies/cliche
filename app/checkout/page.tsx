@@ -6,7 +6,7 @@ import { useCart } from "@/context/cart-context"
 import { useCAPI, getFbSignals } from "@/lib/use-capi"
 import { catalogContentIds } from "@/lib/content-ids"
 import { useSiteSettings } from "@/lib/use-site-settings"
-import { SHIPPING_COST, parseFreeShippingThreshold } from "@/lib/pricing"
+import { baseDescuento } from "@/lib/pricing"
 import { Autorizacion, CamposEntrega, OpcionEnvio, ZonaPago, useEntrega } from "@/components/campos-entrega"
 import { CONTRAENTREGA_ACTIVA } from "@/lib/contraentrega"
 import { ENTREGA_EN_LINEA, WHATSAPP_CLICHE } from "@/lib/entrega"
@@ -74,16 +74,12 @@ export default function CheckoutPage() {
   const priceOf = (it: { product: { id: string; price: number } }) =>
     it.product.id.includes("::") ? it.product.price : (livePrices[it.product.id] ?? it.product.price)
   const subtotal = items.reduce((s, i) => s + priceOf(i) * i.quantity, 0)
-  const FREE_SHIPPING = parseFreeShippingThreshold(siteSettings.free_shipping_threshold)
-  // Producto de prueba de pagos: exento de envío (total exacto = su precio).
-  const onlyTestProduct = items.length > 0 && items.every((i) => i.product.slug === "prueba")
-  const freeShipping = subtotal >= FREE_SHIPPING || onlyTestProduct
-  const envio = freeShipping ? 0 : subtotal > 0 ? SHIPPING_COST : 0
+  // El envío ya va en el precio (lib/pricing): no se suma nada.
   // Réplica de la fórmula del servidor: el descuento aplica SOLO a productos.
   const descuento = appliedDiscount
-    ? Math.min(appliedDiscount.type === "percentage" ? Math.round((subtotal * appliedDiscount.value) / 100) : appliedDiscount.value, subtotal)
+    ? Math.min(appliedDiscount.type === "percentage" ? Math.round((baseDescuento(subtotal) * appliedDiscount.value) / 100) : appliedDiscount.value, baseDescuento(subtotal))
     : 0
-  const total = Math.max(0, subtotal - descuento) + envio
+  const total = Math.max(0, subtotal - descuento)
   // Los kits personalizados llegan en su caja: se menciona solo si hay uno.
   const llevaKit = items.some((i) => i.pack || i.product.id.includes("::"))
 
@@ -232,10 +228,6 @@ export default function CheckoutPage() {
                     </li>
                   ))}
                 </ul>
-                <div className="ck-gratis">
-                  <span>{freeShipping ? <>¡Tu envío es <b>GRATIS</b>!</> : <>Te faltan <b>{fmt(FREE_SHIPPING - subtotal)}</b> para tu envío gratis</>}</span>
-                  <div><i style={{ width: `${Math.min(100, (subtotal / FREE_SHIPPING) * 100)}%` }} /></div>
-                </div>
                 {/* Cupón: plegado, para que no distraiga a quien no tiene uno. */}
                 <div className="ck-cupon">
                   {!cuponAbierto && !appliedCode ? (
@@ -252,7 +244,7 @@ export default function CheckoutPage() {
                 <div className="cod-resumen" aria-live="polite">
                   <div><span>Subtotal</span><strong>{fmt(subtotal)}</strong></div>
                   {descuento > 0 && <div className="cod-desc"><span><Tag size={13} aria-hidden="true" /> Descuento {appliedCode}</span><strong>−{fmt(descuento)}</strong></div>}
-                  <div><span>Envío</span><strong>{freeShipping ? "Gratis" : fmt(envio)}</strong></div>
+                  <div><span>Envío</span><strong>Gratis</strong></div>
                   <div className="cod-total"><span>Total</span><strong>{fmt(total)}</strong></div>
                 </div>
                 {/* Lo que va en la caja, sin valores tachados ni "bonos" inflados. */}
@@ -290,7 +282,7 @@ export default function CheckoutPage() {
               <h2 id="ck-t-datos">Datos de entrega</h2>
               <CamposEntrega e={entrega} conNotas />
 
-              <OpcionEnvio gratis={freeShipping} costo={envio} />
+              <OpcionEnvio />
 
               <Autorizacion e={entrega} />
 

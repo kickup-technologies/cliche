@@ -159,7 +159,7 @@ function OfferRow({ product, index }: { product: Product; index: number }) {
 
           {/* Trust pills */}
           <div className="flex flex-wrap gap-3 text-xs text-muted-foreground">
-            <span className="flex items-center gap-1.5"><Truck className="w-3.5 h-3.5 text-[#C4958A]" />Envío gratis +$300k</span>
+            <span className="flex items-center gap-1.5"><Truck className="w-3.5 h-3.5 text-[#C4958A]" />Envío gratis</span>
             <span className="flex items-center gap-1.5"><Shield className="w-3.5 h-3.5 text-[#C4958A]" />Garantía 30 días</span>
           </div>
 

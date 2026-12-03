@@ -89,7 +89,7 @@ export default function TerminosPage() {
                 <ul className="list-disc list-inside space-y-2">
                   <li><strong>Todo el país:</strong> de 7 a 9 días hábiles</li>
                   <li><strong>Municipios y zonas apartadas:</strong> puede tomar algunos días más</li>
-                  <li><strong>Envío gratis</strong> en compras mayores a $300.000 COP</li>
+                  <li><strong>Envío gratis</strong> a todo el país en todos los productos: el precio publicado ya lo incluye</li>
                 </ul>
                 <p>Los tiempos de entrega son estimados y pueden variar por causas externas (festivos, condiciones climáticas, fuerza mayor). Cliché Aromas no se hace responsable por demoras atribuibles al operador logístico, una vez el paquete haya sido despachado.</p>
                 <p>El usuario recibirá un número de guía para rastrear su pedido. Es responsabilidad del usuario verificar la dirección de entrega antes de finalizar la compra. No realizamos devoluciones de costos de envío por dirección incorrecta proporcionada por el comprador.</p>

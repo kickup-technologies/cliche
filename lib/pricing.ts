@@ -11,26 +11,24 @@ export interface PriceTier {
   badge?: string
 }
 
-export const UNIT_PRICE = 78000
+// ── Envío incluido (desde el 2-dic-2026, pedido de la marca) ───────────────
+// Cada unidad y cada kit suma ENVIO_INCLUIDO en su precio y al final no se
+// cobra flete. El precio por unidad vive en la tabla `products` (ya con el
+// envío); los kits y la Colección, aquí y en lib/coleccion.
+export const ENVIO_INCLUIDO = 20_000
+export const UNIT_PRICE = 78_000 + ENVIO_INCLUIDO
 
-// ── Envío (fuente ÚNICA) ──────────────────────────────────────────────────
-// Antes 300000/20500 estaban hardcodeados en 6 archivos y el knob
-// `free_shipping_threshold` del admin no afectaba el cobro. Ahora todos
-// importan de aquí, y el umbral se lee del setting con este fallback.
-export const SHIPPING_COST = 20_500
-export const DEFAULT_FREE_SHIPPING_THRESHOLD = 300_000
+/** Lo que valen n frascos por separado, con UN solo envío (nunca uno por frasco). */
+export const separadoUnidades = (n: number) => n * (UNIT_PRICE - ENVIO_INCLUIDO) + ENVIO_INCLUIDO
 
-/** Umbral de envío gratis desde el setting del admin, con fallback robusto. */
-export function parseFreeShippingThreshold(raw: unknown): number {
-  const n = Number(raw)
-  return Number.isFinite(n) && n > 0 ? n : DEFAULT_FREE_SHIPPING_THRESHOLD
-}
+/** El descuento de un cupón aplica solo al producto: el envío incluido queda fuera. */
+export const baseDescuento = (subtotal: number) => Math.max(0, subtotal - ENVIO_INCLUIDO)
 
 export const PRICE_TIERS: PriceTier[] = [
-  { id: "unit", units: 1, price: 78000,  label: "1 unidad" },
-  { id: "x3",   units: 3, price: 145000, label: "Kit x3" },
-  { id: "x4",   units: 4, price: 190000, label: "Kit x4", badge: "Recomendado" },
-  { id: "x6",   units: 6, price: 280000, label: "Kit x6", badge: "Mejor precio" },
+  { id: "unit", units: 1, price: UNIT_PRICE, label: "1 unidad" },
+  { id: "x3",   units: 3, price: 145_000 + ENVIO_INCLUIDO, label: "Kit x3" },
+  { id: "x4",   units: 4, price: 190_000 + ENVIO_INCLUIDO, label: "Kit x4", badge: "Recomendado" },
+  { id: "x6",   units: 6, price: 280_000 + ENVIO_INCLUIDO, label: "Kit x6", badge: "Mejor precio" },
 ]
 
 export const TIER_BY_ID: Record<string, PriceTier> = Object.fromEntries(
@@ -53,7 +51,7 @@ export function parseVariantId(id: string): { baseId: string; tier: PriceTier } 
   return { baseId, tier: TIER_BY_ID[tierId] ?? TIER_BY_ID["unit"] }
 }
 
-/** ahorro de un kit frente a comprar las unidades sueltas. */
+/** ahorro de un kit frente a las unidades sueltas (el envío no cuenta como ahorro). */
 export function tierSavings(tier: PriceTier): number {
-  return Math.max(0, tier.units * UNIT_PRICE - tier.price)
+  return Math.max(0, separadoUnidades(tier.units) - tier.price)
 }

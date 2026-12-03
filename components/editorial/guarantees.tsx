@@ -15,7 +15,7 @@ import { Leaf, Shirt, Truck, ShieldCheck } from "lucide-react"
 const ITEMS = [
   { n: "01", kicker: "Fórmula", line1: "100%", line2: "Natural", icon: Leaf, title: "100% Natural", text: "Sin parabenos ni aceites grasos. Una fórmula segura para tus clientes, tus prendas y tus productos." },
   { n: "02", kicker: "Textiles", line1: "No", line2: "mancha", icon: Shirt, title: "No mancha", text: "Probada en textiles claros y delicados. Cero residuos, cero manchas, cero preocupaciones." },
-  { n: "03", kicker: "Logística", line1: "Envío", line2: "nacional", icon: Truck, title: "Envío nacional", text: "Despachamos a toda Colombia. Envío de cortesía en compras desde $300.000." },
+  { n: "03", kicker: "Logística", line1: "Envío", line2: "nacional", icon: Truck, title: "Envío nacional", text: "Despachamos a toda Colombia. El envío es gratis: ya va en el precio." },
   { n: "04", kicker: "Seguridad", line1: "Pago", line2: "protegido", icon: ShieldCheck, title: "Pago protegido", text: "Checkout cifrado y pasarela certificada. Compra con total tranquilidad." },
 ]
 

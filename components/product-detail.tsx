@@ -8,7 +8,6 @@ import { useCart } from "@/context/cart-context"
 import { useFavorites } from "@/context/favorites-context"
 import { useCAPI } from "@/lib/use-capi"
 import { useSiteSettings } from "@/lib/use-site-settings"
-import { parseFreeShippingThreshold } from "@/lib/pricing"
 import { getCatalogProduct } from "@/lib/catalog-data"
 import { historiaDe } from "@/lib/historias"
 import { NOTES_MAP } from "@/lib/aroma-notes"
@@ -559,14 +558,13 @@ export function ProductDetail({ product, related }: Props) {
               {/* Lo que trae la presentación elegida (como "Con tu pack" de
                   Bienestar): ahorro real del kit, entrega, envío y garantía. */}
               {!isTestProduct && (() => {
-                const umbral = parseFreeShippingThreshold(siteSettings.free_shipping_threshold)
                 return (
                   <div className="pdp-incluye-cl">
                     <p className="pdp-incluye-cl-titulo">{tier.units > 1 ? `Con tu ${tier.label.toLowerCase()} recibes` : "Con tu pedido recibes"}</p>
                     <ul>
                       {tier.units > 1 && <li><Sparkles className="h-4 w-4" aria-hidden="true" /> {tier.units} frascos de {product.name.replace(/^Aroma\s+/i, "").split(" — ")[0]} · ahorras ${tierSavings(tier).toLocaleString("es-CO")}</li>}
                       <li><Zap className="h-4 w-4" aria-hidden="true" /> Llega en {ENTREGA_EN_LINEA}</li>
-                      <li><Truck className="h-4 w-4" aria-hidden="true" /> {tierPrice * qty >= umbral ? "Envío gratis" : `Envío gratis desde $${umbral.toLocaleString("es-CO")}`}</li>
+                      <li><Truck className="h-4 w-4" aria-hidden="true" /> Envío gratis a toda Colombia</li>
                       <li><RotateCcw className="h-4 w-4" aria-hidden="true" /> Garantía de 30 días</li>
                     </ul>
                   </div>
@@ -577,37 +575,6 @@ export function ProductDetail({ product, related }: Props) {
                   reemplaza la "oferta especial para ti" de 30 minutos que se
                   reiniciaba en cada visita. */}
               <CuentaRegresiva className="pdp-cuenta" />
-
-              {/* Free shipping progress bar — only shown when cart has items */}
-              {(() => {
-                const FREE_SHIPPING = parseFreeShippingThreshold(siteSettings.free_shipping_threshold)
-                const cartTotal = total // total from useCart(), in COP
-                if (cartTotal <= 0) return null
-                const pct = Math.min(100, Math.round((cartTotal / FREE_SHIPPING) * 100))
-                const remaining = FREE_SHIPPING - cartTotal
-                return (
-                  <div className="space-y-1.5">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="text-muted-foreground">
-                        {remaining > 0
-                          ? <>Te faltan <strong className="text-foreground">${remaining.toLocaleString("es-CO")}</strong> para envío gratis</>
-                          : <span className="text-primary font-semibold flex items-center gap-1">
-                              <Sparkles className="w-3.5 h-3.5" />
-                              ¡Tu pedido tiene envío gratis!
-                            </span>
-                        }
-                      </span>
-                      <span className="text-muted-foreground font-medium">{pct}%</span>
-                    </div>
-                    <div className="h-1.5 bg-foreground/[0.07] rounded-full overflow-hidden">
-                      <div
-                        className="h-full bg-primary rounded-full transition-all duration-700"
-                        style={{ width: `${pct}%` }}
-                      />
-                    </div>
-                  </div>
-                )
-              })()}
 
               {/* La primera parte de la historia; la completa va en "La historia",
                   más abajo (antes salía entera dos veces). */}

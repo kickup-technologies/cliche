@@ -15,10 +15,10 @@ export function OfferBand() {
       <div className="container mx-auto px-4 text-center">
         <p className="mb-4 flex items-center justify-center gap-2 text-[0.7rem] font-semibold uppercase tracking-[0.32em] text-background/70">
           <Truck className="h-4 w-4" />
-          Por tiempo limitado
+          En toda la tienda
         </p>
         <SplitText
-          text="Envío gratis desde $300.000"
+          text="Envío gratis a toda Colombia"
           as="h2"
           className="font-serif text-3xl font-medium leading-tight md:text-5xl"
         />
