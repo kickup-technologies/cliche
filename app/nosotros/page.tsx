@@ -188,7 +188,7 @@ export default function NosotrosPage() {
             className="mx-auto max-w-2xl font-serif text-3xl font-medium leading-tight text-foreground md:text-5xl"
           />
           <p className="mx-auto mt-5 max-w-md text-base text-muted-foreground">
-            Más de 20 fragancias artesanales esperando transformar tu espacio.
+            25 aromas en spray de 250 ml, para tu marca, tu tienda y tu casa.
           </p>
           <Link
             href="/catalogo"

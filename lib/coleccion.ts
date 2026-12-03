@@ -1,3 +1,4 @@
+import { SIN_FAMILIA } from "@/lib/families"
 import { ENVIO_INCLUIDO, UNIT_PRICE } from "@/lib/pricing"
 import type { Product } from "@/lib/supabase"
 
@@ -64,7 +65,7 @@ export function productoColeccion(aromas: Product[]): Product | null {
       "Diciembre se celebra en casa. La Colección de Navidad trae cuatro aromas de 250 ml de Cliché: Navidad para la sala y la novena, Calor de Lana para los cuartos, Tierra para la entrada y Sello de Dios para la ropa de cama.\n\nCon 3 a 5 pufs perfumas un espacio de unos 20 m²; también sirve para prendas, sábanas y cortinas.",
     image_url: COLECCION_FOTO,
     image_urls: [COLECCION_FOTO, ...aromas.map((a) => (Array.isArray(a.image_urls) && a.image_urls.find(Boolean)) || a.image_url).filter(Boolean)],
-    category: null,
+    category: SIN_FAMILIA,
     badge: enBlackFriday() ? "BLACK FRIDAY" : "NAVIDAD",
     badge_color: "bg-primary",
     stock: Math.min(...aromas.map((a) => (typeof a.stock === "number" ? a.stock : 99))),

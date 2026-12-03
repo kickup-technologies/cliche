@@ -13,17 +13,17 @@ function TikTokIcon({ className }: { className?: string }) {
 
 const footerLinks = {
   productos: [
-    { name: "Aromas para Hogar", href: "/#productos" },
-    { name: "Atomizadores Textiles", href: "/#productos" },
-    { name: "Kits de Regalo", href: "/#productos" },
+    { name: "Todos los aromas", href: "/catalogo" },
+    { name: "Arma tu kit", href: "/arma-tu-kit" },
+    { name: "Colección de Navidad", href: "/productos/coleccion-navidad" },
     { name: "Aroma Agua", href: "/productos/aroma-agua" },
-    { name: "Kit Armonía x3", href: "/productos/kit-armonia-x3" },
+    { name: "Para marcas", href: "/empresas" },
   ],
   empresa: [
     { name: "Nuestra Historia", href: "/nosotros" },
     { name: "Blog", href: "/blog" },
-    { name: "Marcas aliadas", href: "/#marcas" },
-    { name: "Crea tu aroma", href: "/arma-tu-kit" },
+    { name: "Marcas aliadas", href: "/empresas" },
+    { name: "Crea el aroma de tu marca", href: "/empresas#cotizar" },
     { name: "Distribuidores", href: "https://wa.me/573223745187?text=Hola!+Quiero+info+sobre+distribuidores" },
     // Backlink cruzado con la tienda hermana (SEO: ambas marcas se refuerzan)
     { name: "Bienestar by Cliché", href: "https://www.bienestarbycliche.com" },
@@ -32,9 +32,9 @@ const footerLinks = {
     { name: "WhatsApp: +57 322 374 5187", href: "https://wa.me/573223745187" },
     { name: "monica@clichecolombia.com", href: "mailto:monica@clichecolombia.com" },
     { name: "Seguimiento de pedido", href: "/pedido" },
-    { name: "Preguntas Frecuentes", href: "/#faq" },
+    { name: "Preguntas Frecuentes", href: "/#preguntas" },
     { name: "Envíos y Devoluciones", href: "/terminos#envios" },
-    { name: "Guía de Aromas", href: "/#beneficios" },
+    { name: "Guía de Aromas", href: "/catalogo" },
   ],
   legal: [
     { name: "Términos y Condiciones", href: "/terminos" },

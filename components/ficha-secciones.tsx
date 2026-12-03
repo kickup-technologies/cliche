@@ -30,7 +30,7 @@ const ENVIO: { Icono: LucideIcon; titulo: string; texto: string }[] = [
   { Icono: Zap, titulo: `Llega en ${ENTREGA_EN_LINEA}`, texto: "Despachamos desde Medellín a toda Colombia." },
   { Icono: Truck, titulo: "Envío gratis a toda Colombia", texto: "El precio que ves ya lo incluye." },
   { Icono: RotateCcw, titulo: "Garantía de 30 días", texto: "Para cambios y devoluciones." },
-  { Icono: ShieldCheck, titulo: "Pago protegido", texto: "Tarjeta, PSE o Nequi con Mercado Pago." },
+  { Icono: ShieldCheck, titulo: "Pagas al recibir", texto: "En efectivo cuando llega, o en línea con tarjeta, PSE o Nequi." },
 ]
 
 export const LAMINAS: { id: string; label: string; Icono: LucideIcon }[] = [
@@ -104,10 +104,11 @@ export function KitsFicha({ product, tierId, onChange }: { product: Product; tie
               {t.units > 3 && <em>×{t.units}</em>}
             </span>
             <b>{t.label}</b>
+            <span className="ficha-kit-ml">{t.units > 1 ? `${t.units} × 250 ml` : "1 × 250 ml"}</span>
             <strong>{fmt(precioDe(t))}</strong>
             {t.units > 1
               ? <small>{fmt(Math.round(t.price / t.units))} c/u · ahorras {fmt(tierSavings(t))}</small>
-              : <small>Un frasco de 250 ml</small>}
+              : <small>Precio por frasco</small>}
             <span className="ficha-kit-radio" aria-hidden="true" />
           </label>
         )
@@ -159,7 +160,7 @@ export function SeccionesFicha({ product, historia, titulo, faq, isKit }: {
   const fam = FAMILIES.find((f) => f.value === familyOf(product))
   const porQue = [
     ...(fam ? [{ Icono: Sparkles, titulo: `Familia ${FAMILIA_SINGULAR[fam.value] ?? fam.label.toLowerCase()}`, texto: fam.tag }] : []),
-    { Icono: Home, titulo: "Para espacios, prendas y envíos", texto: "Pensado para tu casa, tu ropa y los paquetes que despachas." },
+    { Icono: Home, titulo: "Para tu marca y tu casa", texto: "Para tu local, las prendas que vendes, los paquetes que despachas y tus espacios." },
     { Icono: Wind, titulo: "Rinde y se queda", texto: "3 a 5 pufs perfuman un espacio de 20 m², hasta 8 horas en espacios cerrados." },
     { Icono: MapPin, titulo: "Hecho en Colombia", texto: "Frasco de 250 ml con atomizador." },
   ]

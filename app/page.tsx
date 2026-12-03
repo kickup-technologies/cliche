@@ -15,6 +15,7 @@ import { FavoritosInicio } from "@/components/favoritos-inicio"
 import { GarantiasCliche, KitsCliche, ParaQueCliche, PortadaCliche } from "@/components/inicio-cliche"
 import { Faq } from "@/components/editorial/faq"
 import { BrandLogos } from "@/components/editorial/brand-logos"
+import { Testimonials } from "@/components/editorial/testimonials"
 
 /**
  * Landing — arquitectura de embudo de ventas (AIDA + objeciones + riesgo):
@@ -113,6 +114,9 @@ export default async function Home() {
 
       {/* 5. CAMINOS — casa, ropa, tienda o marca y regalo */}
       <ParaQueCliche />
+
+      {/* PRUEBA — lo que dicen las marcas que ya tienen su aroma (testimonios reales) */}
+      <Testimonials />
 
       {/* 6. RIESGO — promesa en una banda y preguntas frecuentes */}
       <GarantiasCliche />

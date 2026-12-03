@@ -33,6 +33,9 @@ function CintaBlackFriday() {
     const t = window.setInterval(() => setAhora(Date.now()), 1000)
     return () => window.clearInterval(t)
   }, [])
+  // Terminado el Black Friday no se pinta nunca (antes el servidor la mandaba
+  // con «--» y se escondía al cargar: era lo primero que veía quien llegaba).
+  if (Date.now() >= BLACK_FRIDAY.hasta) return null
   if (ahora !== null && !enBlackFriday(ahora)) return null
   const seg = ahora === null ? null : Math.max(0, Math.floor((BLACK_FRIDAY.hasta - ahora) / 1000))
   const partes: [string, number | null][] = [

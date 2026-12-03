@@ -17,23 +17,24 @@ export function PortadaCliche() {
         <Image src="/images/landing/kit-aromas-cliche.jpg" alt="Cuatro aromas Cliché en spray de 250 ml: Eternamente Índigo, Brillos de Seda, Calor de Lana y Sello de Dios" fill priority sizes="(max-width:820px) 100vw, 50vw" />
       </div>
       <div className="portada-cl-texto">
-        <span className="portada-cl-eyebrow">Hechos en Colombia · Llega en {ENTREGA_EN_LINEA}</span>
-        <h1 id="portada-titulo">Aromas en spray para tu casa, tu ropa y tu marca</h1>
-        <p>25 aromas en 5 familias · 250 ml · ${UNIT_PRICE.toLocaleString("es-CO")}</p>
+        <span className="portada-cl-eyebrow">Para marcas, tiendas y hogares · Hechos en Colombia</span>
+        <h1 id="portada-titulo">El aroma de tu marca, en spray de 250 ml</h1>
+        <p>Para tu local, tus prendas y cada pedido que despachas, y también para tu casa. 25 aromas en 5 familias.</p>
+        <p className="portada-cl-formato"><b>${UNIT_PRICE.toLocaleString("es-CO")}</b><span>el frasco de 250 ml · envío gratis</span></p>
         <div className="portada-cl-botones">
-          <Link className="portada-cl-btn is-primario" href="/catalogo">Elegir mi aroma</Link>
-          <Link className="portada-cl-btn" href="/arma-tu-kit">Armar mi kit</Link>
+          <Link className="portada-cl-btn is-primario" href="/empresas">Para mi marca</Link>
+          <Link className="portada-cl-btn" href="/catalogo">Ver aromas</Link>
         </div>
-        <small className="portada-cl-nota">Envío gratis a toda Colombia</small>
+        <small className="portada-cl-nota">Cotización por volumen y aroma exclusivo para tu marca</small>
       </div>
     </section>
   )
 }
 
 const PARA_QUE = [
+  { titulo: "Para tu tienda o marca", texto: "Un aroma propio para tu local, tus empaques y cada prenda que vendes.", foto: "/images/segments/femeninas.jpg", href: "/empresas" },
   { titulo: "Para tu casa", texto: "La sala, el baño, el estudio o el cuarto: que todo huela a cuidado.", foto: "/images/segments/hogar.jpg", href: "/catalogo?categoria=hogar" },
   { titulo: "Para tu ropa", texto: "Prendas, sábanas y clósets con un aroma que se queda.", foto: "/images/category-ropa.png", href: "/catalogo?categoria=ropa" },
-  { titulo: "Para tu tienda o marca", texto: "Un aroma propio para tu local, tus empaques y tus clientes.", foto: "/images/segments/femeninas.jpg", href: "/empresas" },
   { titulo: "Para regalar", texto: "Arma tu kit x3, x4 o x6 con los aromas que quieras.", foto: "/images/segments/accesorios.jpg", href: "/arma-tu-kit" },
 ]
 
@@ -73,7 +74,7 @@ export function KitsCliche() {
       <div className="kits-cl-cabeza">
         <span className="portada-cl-eyebrow">Arma tu kit</span>
         <h2 id="kits-titulo">Mezcla los aromas que quieras y ahorra</h2>
-        <p>Elige 3, 4 o 6 frascos de 250 ml, del mismo aroma o combinados. Llega en una sola caja.</p>
+        <p>Elige 3, 4 o 6 frascos de 250 ml, del mismo aroma o combinados: para surtir tu tienda o para regalar. Llega en una sola caja.</p>
       </div>
       <div className="kits-cl-grid">
         {kits.map((t) => (
@@ -96,7 +97,7 @@ export function GarantiasCliche() {
     { Icono: Zap, titulo: `Llega en ${ENTREGA_EN_LINEA}`, texto: "Desde Medellín a toda Colombia." },
     { Icono: Truck, titulo: "Envío gratis", texto: "A toda Colombia, en todos los aromas." },
     { Icono: RotateCcw, titulo: "Garantía de 30 días", texto: "Para cambios y devoluciones." },
-    { Icono: ShieldCheck, titulo: "Pago protegido", texto: "Tarjeta, PSE o Nequi con Mercado Pago." },
+    { Icono: ShieldCheck, titulo: "Pagas al recibir", texto: "En efectivo cuando llega, o en línea con tarjeta, PSE o Nequi." },
   ]
   return (
     <section className="garantias-cl" aria-label="Garantías de Cliché">
