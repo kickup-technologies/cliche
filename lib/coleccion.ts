@@ -35,9 +35,9 @@ export const BLACK_FRIDAY = {
 export const enBlackFriday = (ahora = Date.now()) => ahora >= BLACK_FRIDAY.desde && ahora < BLACK_FRIDAY.hasta
 
 export const COLECCION_CANTIDADES = [1, 2, 3] as const
-/** Una Colección, con el envío incluido. Dos o más siguen a 190.000 cada una: ya iban con envío gratis. */
-export const PRECIO_COLECCION = 190_000 + ENVIO_INCLUIDO
-const PRECIO_VARIAS = 190_000
+/** Una Colección, con el envío incluido. Dos o más van a 237.500 cada una: ya iban con envío gratis. */
+export const PRECIO_COLECCION = 237_500 + ENVIO_INCLUIDO
+const PRECIO_VARIAS = 237_500
 /** Precio de CADA Colección al llevar 2 o 3 en Black Friday ($342.000 y $480.000). */
 const PRECIO_BF: Record<number, number> = { 2: 171_000, 3: 160_000 }
 
