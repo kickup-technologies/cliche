@@ -16,7 +16,8 @@ export interface PriceTier {
 // cobra flete. El precio por unidad vive en la tabla `products` (ya con el
 // envío); los kits y la Colección, aquí y en lib/coleccion.
 export const ENVIO_INCLUIDO = 20_000
-export const UNIT_PRICE = 78_000 + ENVIO_INCLUIDO
+// 6-dic-2026: base +25 % (78.000 → 97.500, kits y Colección igual) y encima el envío.
+export const UNIT_PRICE = 97_500 + ENVIO_INCLUIDO
 
 /** Lo que valen n frascos por separado, con UN solo envío (nunca uno por frasco). */
 export const separadoUnidades = (n: number) => n * (UNIT_PRICE - ENVIO_INCLUIDO) + ENVIO_INCLUIDO
@@ -26,9 +27,9 @@ export const baseDescuento = (subtotal: number) => Math.max(0, subtotal - ENVIO_
 
 export const PRICE_TIERS: PriceTier[] = [
   { id: "unit", units: 1, price: UNIT_PRICE, label: "1 unidad" },
-  { id: "x3",   units: 3, price: 145_000 + ENVIO_INCLUIDO, label: "Kit x3" },
-  { id: "x4",   units: 4, price: 190_000 + ENVIO_INCLUIDO, label: "Kit x4", badge: "Recomendado" },
-  { id: "x6",   units: 6, price: 280_000 + ENVIO_INCLUIDO, label: "Kit x6", badge: "Mejor precio" },
+  { id: "x3",   units: 3, price: 181_300 + ENVIO_INCLUIDO, label: "Kit x3" },
+  { id: "x4",   units: 4, price: 237_500 + ENVIO_INCLUIDO, label: "Kit x4", badge: "Recomendado" },
+  { id: "x6",   units: 6, price: 350_000 + ENVIO_INCLUIDO, label: "Kit x6", badge: "Mejor precio" },
 ]
 
 export const TIER_BY_ID: Record<string, PriceTier> = Object.fromEntries(

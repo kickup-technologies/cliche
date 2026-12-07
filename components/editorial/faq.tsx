@@ -14,7 +14,7 @@ import { SplitText } from "@/components/editorial/split-text"
 const QA = [
   {
     q: "¿Venden por unidad o en kits para mi marca?",
-    a: "Ambos. Cada aroma se ofrece por unidad ($98.000) o en kits del mismo aroma: x3 ($165.000), x4 ($210.000) y x6 ($300.000), con envío incluido, con mejor precio por frasco — ideal para abastecer tu negocio.",
+    a: "Ambos. Cada aroma se ofrece por unidad ($117.500) o en kits del mismo aroma: x3 ($201.300), x4 ($257.500) y x6 ($370.000), con envío incluido, con mejor precio por frasco — ideal para abastecer tu negocio.",
   },
   {
     q: "¿Mancha las prendas o la mercancía?",
